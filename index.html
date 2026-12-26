@@ -37,7 +37,7 @@ go=p=>{if(p=='gate')p='farms';gs();{const e=$(p),y=e.getBoundingClientRect().top
 lg=()=>{if(s.u){s={};sv();try{sessionStorage.clear()}catch(e){}go('home')}else au()},
 au=()=>{if(CID[0]=='Y')return alert('Укажи Client ID Discord-приложения в коде (CID)');
 location='https://discord.com/oauth2/authorize?client_id='+CID+'&redirect_uri='+encodeURIComponent(location.origin+'/')+'&response_type=code&scope=identify%20guilds.members.read&state='+(()=>{const a=new Uint8Array(16);crypto.getRandomValues(a);const s=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');try{sessionStorage.st0=s}catch(e){}return s})()};
-let D={};const IC={},rt=()=>$('tm').innerHTML=M.map((m,i)=>{const d=D[m[2].toLowerCase()]||{},rk=d.r,sk=!d.a&&(IC[m[1]]||m[4]),src=d.a||IC[m[1]]||m[4]||SH;return `<div class=c data-i=${i}><img class="fa${sk||!d.a&&!m[4]?' px':''}" src="${esc(src)}" alt="" draggable=false><h3>${esc(m[0])}${m[1]?' | '+esc(m[1]):''}</h3><p>${esc(m[2])}</p><span class=tag>${R[m[3]]}</span>${rk?` <span class=tag>${rk[1]}</span>`:''}</div>`}).join('');
+let D={};const IC={},rt=()=>$('tm').innerHTML=M.map((m,i)=>{const d=D[m[2].toLowerCase()]||{},rk=d.r,sk=!d.a&&(IC[m[1]]||m[4]),src=d.a||IC[m[1]]||m[4]||SH;return `<div class=c data-i=${i}><img class="fa${sk||!d.a&&!m[4]?' px':''}" src="${esc(src)}" alt="" draggable=false><h3>${esc(m[0])}${m[1]?' | '+esc(m[1]):''}</h3><p>${esc(m[2])}</p>${(d.x&&d.x.length?d.x:['Участник']).map(p=>`<span class=tag>${esc(p)}</span>`).join(' ')}${rk?` <span class=tag>${rk[1]}</span>`:''}</div>`}).join('');
 esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
 ago=t=>{if(!t)return'';const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'только что':m<60?m+' мин назад':m<1440?Math.round(m/60)+' ч назад':Math.round(m/1440)+' дн назад'},
 ts=$('ts');let tt=0;
@@ -146,7 +146,7 @@ ohq=()=>{if($('in'))return setTimeout(ohq,300);oh()};
 const md=$('md'),cl=()=>{md.hidden=true;document.body.style.overflow='';SV.hide();try{if(/^#u=/.test(location.hash))history.replaceState(0,'',location.pathname+location.search)}catch(e){}};
 $('tm').onclick=e=>{const c=e.target.closest('.c');if(!c)return;const m=M[c.dataset.i],d=D[m[2].toLowerCase()]||{},k=m[5],sk=SK[m[1]],rk=d.r;
 $('pc').classList.remove('wd');$('cd').hidden=true;$('pk').hidden=true;
-$('pn').textContent=m[0]+(m[1]?' | '+m[1]:'');$('ph').textContent='Discord: '+m[2];$('pt').textContent=R[m[3]];
+$('pn').textContent=m[0]+(m[1]?' | '+m[1]:'');$('ph').textContent='Discord: '+m[2];$('pt').textContent=((D[m[2].toLowerCase()]||{}).x||[]).join(' · ')||'Участник';
 $('da').hidden=!d.a;if(d.a)$('da').src=d.a;$('pl').hidden=!d.id;if(d.id)$('pl').href='https://discord.com/users/'+d.id;
 $('pb').hidden=true;$('pr').textContent=rk?rk[1]:d.id?'пока нет':'—';
 md.hidden=false;document.body.style.overflow='hidden';SV.show(sk,m[1]);prof(m,d)};
