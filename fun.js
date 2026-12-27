@@ -20,3 +20,7 @@ total=Math.floor((today-Date.UTC(2022,1,9))/864e5);
 let y=d.getFullYear()-2022;if(today<Date.UTC(d.getFullYear(),1,9))y--;
 const rest=Math.round((today-Date.UTC(2022+y,1,9))/864e5),party=d.getMonth()==1&&d.getDate()==9;
 box.innerHTML=(party?`<h3>🎉 Ордену сегодня ${y} ${word(y,'год','года','лет')}! 🌹</h3>`:`<h3>🌹 Ордену уже ${y} ${word(y,'год','года','лет')} и ${rest} ${word(rest,'день','дня','дней')}</h3>`)+`<p class=s>${total} ${word(total,'день','дня','дней')} с 9 февраля 2022 года</p>`})();
+// --- копирование шаблона анкеты ---
+document.getElementById('jcopy')?.addEventListener('click',e=>{const b=e.currentTarget,
+t=[...document.querySelectorAll('.jq li')].map((li,i)=>{const h=li.querySelector('h3').textContent,s=li.querySelector('p')?.textContent;return `[${i+1}] ${h}${s?' ('+s+')':''}:`}).join('\n');
+navigator.clipboard.writeText(t).then(()=>b.textContent='✅ Скопировано').catch(()=>b.textContent='Не удалось скопировать');setTimeout(()=>b.textContent='📋 Скопировать шаблон',2000)});

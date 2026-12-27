@@ -1,6 +1,6 @@
 /* OFR: общий код страниц (статистика, реклама, отзывы, предложения, галерея) */
 (()=>{
-const API='https://ofr-clan.diteryxlayer.workers.dev',CID='1569455476557750357',SITE='https://diter5.github.io/Orden-Flaming-Rose/',DC='https://discord.gg/AJgYrsgRQ',
+const API='https://ofr-clan.diteryxlayer.workers.dev',CID='1569455476557750357',SITE='https://diter5.github.io/Orden-Flaming-Rose/',DC='https://discord.gg/9N3pgHmPF',
 PGN=document.body.dataset.pg||'',$=i=>document.getElementById(i),q=x=>document.querySelectorAll(x),
 esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
 ago=t=>{if(!t)return'';const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'только что':m<60?m+' мин назад':m<1440?Math.round(m/60)+' ч назад':Math.round(m/1440)+' дн назад'},
