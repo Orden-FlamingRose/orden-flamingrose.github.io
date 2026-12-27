@@ -553,3 +553,4 @@ header nav a:hover{background:#ffffff0f;color:#fff}
 header nav a.on{background:linear-gradient(135deg,#d1303d,#8a0f1a);color:#fff;box-shadow:0 3px 14px #d1303d66}
 header .b{margin:0;border-radius:999px;clip-path:none}
 @media(max-width:1000px){header nav{order:3!important;width:100%!important;flex:0 0 100%!important;justify-content:flex-start}}
+.ipv{font:700 18px monospace;color:#e9e9ec;word-break:break-all;user-select:all}

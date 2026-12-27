@@ -24,3 +24,11 @@ box.innerHTML=(party?`<h3>🎉 Ордену сегодня ${y} ${word(y,'год
 document.getElementById('jcopy')?.addEventListener('click',e=>{const b=e.currentTarget,
 t=[...document.querySelectorAll('.jq li')].map((li,i)=>{const h=li.querySelector('h3').textContent,s=li.querySelector('p')?.textContent;return `[${i+1}] ${h}${s?' ('+s+')':''}:`}).join('\n');
 navigator.clipboard.writeText(t).then(()=>b.textContent='✅ Скопировано').catch(()=>b.textContent='Не удалось скопировать');setTimeout(()=>b.textContent='📋 Скопировать шаблон',2000)});
+// --- копирование адреса сервера ---
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;
+navigator.clipboard.writeText(b.dataset.copy).then(()=>b.textContent='✅ Скопировано').catch(()=>b.textContent='Выдели и скопируй вручную');setTimeout(()=>b.textContent='📋 Скопировать',2000)});
+// --- сколько людей в каждом отделе ---
+(()=>{const cards=document.querySelectorAll('#home .g4 .c');if(!cards.length||typeof API=='undefined')return;
+const D=[/^Инженер$|инженеров$/,/^Строитель$|строителей$/,/^Экономист$|экономии$/,/^Инквизитор$|инквизиторов$/];
+fetch(API+'/roster').then(r=>r.json()).then(d=>{const all=Object.values(d.m||{});if(!all.length)return;
+ cards.forEach((c,i)=>{if(!D[i])return;const p=document.createElement('p');p.className='s';p.textContent='👥 В отделе: '+all.filter(m=>(m.x||[]).some(x=>D[i].test(x))).length;c.appendChild(p)})}).catch(()=>{})})();
