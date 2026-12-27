@@ -12,3 +12,11 @@ const roses=()=>{if(busy)return;busy=true;
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;seq=(seq+e.code.replace('Key','')).slice(-3);if(seq=='OFR')roses()});
 addEventListener('click',e=>{if(!e.target.closest('h1'))return;const n=Date.now();taps=[...taps.filter(t=>n-t<2000),n];if(taps.length>=5){taps=[];roses()}});
 })();
+// --- сколько лет Ордену (основан 9 февраля 2022) ---
+(()=>{const box=document.getElementById('age');if(!box)return;
+const word=(n,a,b,c)=>n%10==1&&n%100!=11?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c,
+d=new Date(),today=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()),
+total=Math.floor((today-Date.UTC(2022,1,9))/864e5);
+let y=d.getFullYear()-2022;if(today<Date.UTC(d.getFullYear(),1,9))y--;
+const rest=Math.round((today-Date.UTC(2022+y,1,9))/864e5),party=d.getMonth()==1&&d.getDate()==9;
+box.innerHTML=(party?`<h3>🎉 Ордену сегодня ${y} ${word(y,'год','года','лет')}! 🌹</h3>`:`<h3>🌹 Ордену уже ${y} ${word(y,'год','года','лет')} и ${rest} ${word(rest,'день','дня','дней')}</h3>`)+`<p class=s>${total} ${word(total,'день','дня','дней')} с 9 февраля 2022 года</p>`})();
