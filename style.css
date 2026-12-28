@@ -545,5 +545,8 @@ a.lg{text-decoration:none;color:inherit}
 .ja{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}.ja .b{margin:0}
 
 .ipv{font:700 18px monospace;color:#e9e9ec;word-break:break-all;user-select:all}
-/* карточки не сдвигаются при наведении, иначе у края они дёргаются */
-.c:hover,.jq li:hover,.gp:hover,.f:hover,.nb:hover,.ttl:hover,.p>h2:hover{transform:none!important}
+/* подъём карточек без дёрганья: класс .lift ставит fun.js */
+.c:hover,.jq li:hover,.gp:hover,.f:hover,.nb:hover{transform:none!important}
+.c.lift,.jq li.lift,.gp.lift,.f.lift{transform:translateY(-7px) scale(1.02)!important}
+.nb.lift{transform:translateX(8px)!important}
+.gt.c.lift{transform:none!important}

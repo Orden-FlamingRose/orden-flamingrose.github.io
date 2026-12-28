@@ -32,3 +32,11 @@ navigator.clipboard.writeText(b.dataset.copy).then(()=>b.textContent='✅ Ско
 const D=[/^Инженер$|инженеров$/,/^Строитель$|строителей$/,/^Экономист$|экономии$/,/^Инквизитор$|инквизиторов$/];
 fetch(API+'/roster').then(r=>r.json()).then(d=>{const all=Object.values(d.m||{});if(!all.length)return;
  cards.forEach((c,i)=>{if(!D[i])return;const p=document.createElement('p');p.className='s';p.textContent='👥 В отделе: '+all.filter(m=>(m.x||[]).some(x=>D[i].test(x))).length;c.appendChild(p)})}).catch(()=>{})})();
+// --- подъём карточек: держим, пока курсор внутри исходных границ карточки ---
+(()=>{let el=null,box;
+const drop=()=>{el?.classList.remove('lift');el=null},
+move=e=>{if(e.pointerType=='touch')return;
+ if(el&&e.pageX>=box.l&&e.pageX<=box.r&&e.pageY>=box.t&&e.pageY<=box.b)return;
+ drop();const n=e.target.closest?.('.c,.jq li,.gp,.f,.nb');if(!n)return;
+ const r=n.getBoundingClientRect();el=n;box={l:r.left+scrollX,r:r.right+scrollX,t:r.top+scrollY,b:r.bottom+scrollY};n.classList.add('lift')};
+addEventListener('pointermove',move,{passive:true});document.documentElement.addEventListener('pointerleave',drop);addEventListener('scroll',drop,{passive:true})})();
