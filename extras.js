@@ -41,7 +41,7 @@ const num=document.getElementById('fkn');
 // факты листаются и сами, поэтому считаем только те, что открыл человек
 if(num&&facts){const seen=new Set();facts.addEventListener('click',()=>setTimeout(()=>{const m=num.textContent.match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;seen.add(+m[1]);if(seen.size>=+m[2])unlock('facts')},600))}
 unlock('first');
-const pg=document.body.dataset.pg;if(pg=='gallery'||pg=='reviews')unlock(pg);
+const pg=document.body.dataset.pg;if(pg=='gallery'||pg=='reviews')unlock(pg);if(pg=='codex'){unlock('codex');if(['history','rose','codex','team','join'].every(x=>got[x]))unlock('tabs')}
 if(load('ofr',{}).u)unlock('login');
 const now=new Date();if(now.getHours()<5)unlock('night');if(now.getMonth()==1&&now.getDate()==9)unlock('bday');
 const days=load('days',[]),today=now.toDateString();if(!days.includes(today)){days.push(today);save('days',days.slice(-10))}
@@ -62,7 +62,10 @@ if(NY){
 // тумблер в шапке слева от названия
 const logo=document.querySelector('header .lg');
 if(logo){const sw=el('button');sw.type='button';sw.className='ny-sw';sw.title='Снег и новогодние украшения';sw.setAttribute('role','switch');sw.append(el('i'),el('span','','❄️'));logo.before(sw);
- sw.onclick=()=>{on=!on;save('holiday',on);apply()};deco.sw=sw}
+ sw.onclick=()=>{on=!on;save('holiday',on);apply()};deco.sw=sw;
+ const place=()=>{sw.classList.remove('tight');let x=logo.offsetLeft-48;if(x<6){sw.classList.add('tight');x=logo.offsetLeft-46}
+  sw.style.left=x+'px';sw.style.top=logo.offsetTop+(logo.offsetHeight-20)/2+'px'};
+ new ResizeObserver(place).observe(logo.parentNode);addEventListener('resize',place);document.fonts.ready.then(place);place()}
 const apply=()=>{deco.sw?.classList.toggle('on',on);deco.sw?.setAttribute('aria-checked',on);deco.forEach(e=>e.style.display=on?'':'none')};
 apply();
 if(!WINTER||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
