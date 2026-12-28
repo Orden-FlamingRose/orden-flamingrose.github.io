@@ -155,3 +155,10 @@ for(const t of['pointermove','pointerdown'])addEventListener(t,pointer,{passive:
 document.documentElement.addEventListener('pointerleave',()=>{mx=my=-999});
 requestAnimationFrame(frame)
 })();
+// --- звук нажатия на остальных страницах (на главной он уже есть) ---
+(()=>{if(!document.body.dataset.pg)return;let ac,nb;
+addEventListener('pointerdown',()=>{try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();const T=ac.currentTime;
+ if(!nb){nb=ac.createBuffer(1,ac.sampleRate*.03|0,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=600;lp.connect(ac.destination);
+ const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=130;g.gain.setValueAtTime(.0001,T);g.gain.linearRampToValueAtTime(.4,T+.006);g.gain.exponentialRampToValueAtTime(.0001,T+.09);o.connect(g);g.connect(lp);o.start(T);o.stop(T+.11);
+ const n=ac.createBufferSource(),ng=ac.createGain();n.buffer=nb;ng.gain.setValueAtTime(.12,T);ng.gain.linearRampToValueAtTime(.0001,T+.012);n.connect(ng);ng.connect(lp);n.start(T)}catch(e){}})})();
