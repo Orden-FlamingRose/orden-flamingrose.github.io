@@ -47,6 +47,20 @@ const now=new Date();if(now.getHours()<5)unlock('night');if(now.getMonth()==1&&n
 const days=load('days',[]),today=now.toDateString();if(!days.includes(today)){days.push(today);save('days',days.slice(-10))}
 if(days.length>=3)unlock('d3');if(days.length>=7)unlock('d7');
 addEventListener('scroll',()=>{if(scrollY>300&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)unlock('bottom')},{passive:true});
+// --- новогоднее оформление: с 1 декабря по 14 января ---
+const D=new Date(),NY=D.getMonth()==11||D.getMonth()==0&&D.getDate()<15,
+greet=()=>D.getMonth()==11?'С наступающим Новым годом!':'С Новым годом!',
+celebrate=()=>{const p=el('div','',`🎄 ${greet()} 🎄`);p.className='ny-msg';document.body.appendChild(p);setTimeout(()=>p.remove(),7000);
+ for(let i=0;i<80;i++){const c=el('i',`position:fixed;top:-12px;left:${Math.random()*100}vw;width:8px;height:12px;z-index:10002;pointer-events:none;background:${['#e0394a','#ffd24a','#4ade80','#60a5fa','#fff'][i%5]}`);document.body.appendChild(c);
+  c.animate([{transform:'translateY(0) rotate(0)'},{transform:`translate(${Math.random()*160-80}px,${innerHeight+30}px) rotate(${Math.random()*900}deg)`}],{duration:2500+Math.random()*3000,delay:Math.random()*900,fill:'both'}).onfinish=()=>c.remove()}};
+if(NY){
+ // гирлянда под верхней панелью
+ const head=document.querySelector('header');
+ if(head){const gl=el('div');gl.className='garland';for(let i=0;i<Math.ceil(screen.width/34);i++){const l=el('i');l.style.cssText=`--c:${['#ff4d5e','#ffd24a','#4ade80','#60a5fa'][i%4]};animation-delay:${(i%4)*.4}s;top:${i%2?6:2}px`;gl.appendChild(l)}head.appendChild(gl)}
+ // ёлка в левом нижнем углу
+ const tree=el('div');tree.className='tree';
+ tree.innerHTML='<svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg"><rect x="43" y="108" width="14" height="20" fill="#6b4226"/><path d="M50 14 74 48H62L84 80H68L94 114H6L32 80H16L38 48H26Z" fill="#1f7a45" stroke="#0f4a28" stroke-width="2"/><path d="M34 52Q52 66 70 58M22 86Q50 106 80 90" fill="none" stroke="#ffd24a" stroke-width="2"/><path d="M50 2 54 11 63 12 56 18 58 27 50 22 42 27 44 18 37 12 46 11Z" fill="#ffd24a"/><g><circle cx="44" cy="40" r="4" fill="#ff4d5e"/><circle cx="60" cy="68" r="4.5" fill="#60a5fa"/><circle cx="36" cy="74" r="4.5" fill="#ffd24a"/><circle cx="66" cy="101" r="5" fill="#ff4d5e"/><circle cx="32" cy="103" r="5" fill="#e9e9ec"/><circle cx="50" cy="92" r="4" fill="#c084fc"/></g></svg>';
+ document.body.appendChild(tree)}
 // --- снег: только декабрь, январь, февраль ---
 if(![11,0,1].includes(new Date().getMonth())||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const layer=z=>{const c=el('canvas',`position:fixed;left:0;top:0;pointer-events:none;z-index:${z}`);document.body.appendChild(c);return c},
@@ -64,7 +78,7 @@ sweep=e=>{mx=e.clientX;my=e.clientY;if(my<h-MAX-60)return;const i=mx/STEP|0;let 
  if(built<3){if(!ball.v&&!got)return;ball.x=Math.max(10,Math.min(w-10,mx));ball.v+=got*2;const r=radius();
   if(r>=26)unlock('ball');
   // готовый ком докатили до правого края: он встаёт на место
-  if(r>=PARTS[built]&&ball.x>w-100){built++;ball={x:0,v:0};if(built==3)unlock('man')}}},
+  if(r>=PARTS[built]&&ball.x>w-100){built++;ball={x:0,v:0};if(built==3){unlock('man');celebrate()}}}},
 disc=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()},
 snowball=(x,y,r)=>{disc(x,y,r,'#e9eef5');g.strokeStyle='#aab6c8';g.lineWidth=1.5;g.beginPath();g.arc(x,y,r-1,0,7);g.stroke()},
 snowman=()=>{const x=spot();let y=h-2;
@@ -72,7 +86,8 @@ snowman=()=>{const x=spot();let y=h-2;
  if(built==3){const hy=h-2-2*34+7-2*26+7-18;disc(x-6,hy-4,2.4,'#111');disc(x+6,hy-4,2.4,'#111');
   g.fillStyle='#ff8a1f';g.beginPath();g.moveTo(x,hy+1);g.lineTo(x-18,hy+4);g.lineTo(x,hy+7);g.fill();
   g.fillStyle='#a3121f';g.fillRect(x-18,hy-18,36,5);g.fillRect(x-12,hy-36,24,19);
-  for(const dy of[-8,4,16])disc(x,h-2-2*34+7-26+dy,2.6,'#111')}},
+  for(const dy of[-8,4,16])disc(x,h-2-2*34+7-26+dy,2.6,'#111');
+  g.font='700 14px sans-serif';g.textAlign='right';g.fillStyle='#ffd24a';g.fillText(greet(),w-8,hy-46)}},
 frame=now=>{const d=Math.min((now-last)/1000||0,.05);last=now;b.clearRect(0,0,w,h);g.clearRect(0,0,w,h);b.fillStyle='#ffffff99';
  for(const f of flakes){const ax=f.x-mx,ay=f.y-my,q=Math.hypot(ax,ay);
   if(q<100&&q>0){const push=(100-q)*9*d;f.dx+=ax/q*push;f.dy+=ay/q*push}
