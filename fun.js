@@ -4,7 +4,7 @@ const el=(tag,css,text)=>{const e=document.createElement(tag);if(css)e.style.css
 rnd=(a,b)=>a+Math.random()*(b-a);
 // --- розы: набери OFR или 5 раз быстро нажми на название ---
 let busy=false,seq='',taps=[];
-const roses=()=>{if(busy)return;busy=true;
+const roses=()=>{if(busy)return;busy=true;document.dispatchEvent(new Event('ofr-roses'));
  for(let i=0;i<70;i++){const p=el('div',`position:fixed;top:-30px;left:${rnd(0,100)}vw;z-index:9998;pointer-events:none;font-size:${rnd(14,30)}px;filter:drop-shadow(0 0 6px #ff7a18)`,Math.random()<.75?'🌹':'🔥');
   document.body.appendChild(p);
   p.animate([{transform:'translate(0,0) rotate(0)'},{transform:`translate(${rnd(-120,120)}px,${innerHeight+60}px) rotate(${rnd(-540,540)}deg)`}],{duration:rnd(2600,5200),delay:rnd(0,1500),fill:'both'}).onfinish=()=>p.remove()}
