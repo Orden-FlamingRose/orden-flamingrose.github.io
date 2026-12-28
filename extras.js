@@ -11,6 +11,7 @@ if(foot){const n=new Date(),day=Math.floor(Date.UTC(n.getFullYear(),n.getMonth()
 const A=[['first','👋','Добро пожаловать','Заглянуть на сайт'],['roses','🌹','Садовник','Найти горящие розы'],
 ['k1','🗡️','Первый удар','Нажать на рыцаря'],['k10','⚔️','Задира','Нажать на рыцаря 10 раз'],['k50','🛡️','Оруженосец рыцаря','Нажать на рыцаря 50 раз'],['k200','👑','Гроза рыцарей','Нажать на рыцаря 200 раз'],
 ['facts','📚','Летописец','Открыть все факты'],['snow','🧹','Дворник','Расчистить снег'],['snow2','⛄','Повелитель метели','Убрать очень много снега'],
+['ball','⚪','Снежный ком','Скатать большой снежок'],['man','☃️','Скульптор','Собрать снеговика'],
 ['history','📜','Историк','Открыть «Историю»'],['rose','🏛️','Почётный гость','Открыть «Зал славы»'],['codex','⚖️','Законник','Открыть «Кодекс»'],['team','👥','Свои люди','Открыть «Участников»'],['join','📝','Кандидат','Открыть «Вступить»'],['tabs','🧭','Следопыт','Открыть все эти пять вкладок'],
 ['card','🪪','Знакомство','Открыть карточку участника'],['java','☕','Джавер','Скопировать адрес Java'],['bed','🪨','Бедрочник','Скопировать адрес Bedrock'],['tpl','📋','Писарь','Скопировать шаблон анкеты'],
 ['dc','💬','Гонец','Перейти в Discord'],['yt','🎬','Зритель','Перейти на YouTube'],['gallery','🖼️','Ценитель','Зайти в галерею'],['reviews','⭐','Критик','Зайти в отзывы'],['login','🔑','Опознан','Войти через Discord'],
@@ -21,10 +22,9 @@ const draw=()=>{head.textContent=`Открыто ${A.filter(a=>got[a[0]]).length
  grid.replaceChildren(...A.map(([id,i,t,d])=>{const r=el('div');r.className='ai'+(got[id]?' on':'');r.append(el('i','',got[id]?i:'🔒'),el('b','',t),el('small','',d));return r}))},
 unlock=id=>{if(got[id])return;const a=A.find(x=>x[0]==id);if(!a)return;got[id]=1;save('ach',got);
  const box=document.querySelector('.atoasts')||document.body.appendChild(Object.assign(el('div'),{className:'atoasts'}));
- const p=el('div','',`${a[1]} Достижение: ${a[2]}`);box.appendChild(p);setTimeout(()=>p.remove(),3500);draw();
+ const p=el('div','',`${a[1]} Достижение: ${a[2]} (${A.filter(x=>got[x[0]]).length}/${A.length})`);box.appendChild(p);setTimeout(()=>p.remove(),3500);draw();
  if(A.every(x=>x[0]=='all'||x[0]=='bday'||got[x[0]]))unlock('all')};
 const facts=document.getElementById('fk');
-if(facts){const h=el('h2','','Достижения');facts.after(h,head,grid)}
 draw();
 const count=(k,id,steps)=>{const n=load(k,0)+1;save(k,n);steps.forEach(([m,a])=>{if(n>=m)unlock(a)})};
 document.addEventListener('ofr-roses',()=>unlock('roses'));
@@ -38,8 +38,8 @@ document.addEventListener('click',e=>{const t=e.target,q=x=>t.closest?.(x);
  if(q('a[href*="discord.gg"]'))unlock('dc');
  if(q('a[href*="youtube.com"]'))unlock('yt')},true);
 const num=document.getElementById('fkn');
-if(num){const seen=new Set(),check=()=>{const m=num.textContent.match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;seen.add(+m[1]);if(seen.size>=+m[2])unlock('facts')};
- new MutationObserver(check).observe(num,{childList:true,subtree:true,characterData:true});check()}
+// факты листаются и сами, поэтому считаем только те, что открыл человек
+if(num&&facts){const seen=new Set();facts.addEventListener('click',()=>setTimeout(()=>{const m=num.textContent.match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;seen.add(+m[1]);if(seen.size>=+m[2])unlock('facts')},600))}
 unlock('first');
 const pg=document.body.dataset.pg;if(pg=='gallery'||pg=='reviews')unlock(pg);
 if(load('ofr',{}).u)unlock('login');
@@ -49,21 +49,45 @@ if(days.length>=3)unlock('d3');if(days.length>=7)unlock('d7');
 addEventListener('scroll',()=>{if(scrollY>300&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)unlock('bottom')},{passive:true});
 // --- снег: только декабрь, январь, февраль ---
 if(![11,0,1].includes(new Date().getMonth())||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-const c=el('canvas','position:fixed;left:0;top:0;pointer-events:none;z-index:-1'),g=c.getContext('2d'),STEP=6,MAX=42;
-document.body.appendChild(c);
-let w,h,pile=[],flakes=[],last=0,cleared=0;
-const size=()=>{w=c.width=innerWidth;h=c.height=innerHeight;const n=Math.ceil(w/STEP)+1;pile=Array.from({length:n},(_,i)=>pile[i]||0);
- flakes=Array.from({length:Math.min(130,w/9|0)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+1,v:Math.random()*35+25,p:Math.random()*7}))},
-sweep=e=>{const x=e.clientX,y=e.clientY;if(y<h-MAX-30)return;const i=x/STEP|0;
- for(let j=i-6;j<=i+6;j++){if(pile[j]===undefined)continue;const lim=Math.max(0,h-y-8+Math.abs(j-i)*3);if(pile[j]>lim){cleared+=pile[j]-lim;pile[j]=lim}}
- if(cleared>600)unlock('snow');if(cleared>8000)unlock('snow2')},
-frame=now=>{const d=Math.min((now-last)/1000||0,.05);last=now;g.clearRect(0,0,w,h);g.fillStyle='#ffffff99';
- for(const f of flakes){f.y+=f.v*d;f.x+=Math.sin(now/900+f.p)*14*d;const i=Math.max(0,Math.min(pile.length-1,f.x/STEP|0));
-  if(f.y>=h-pile[i]){for(let j=-2;j<=2;j++)if(pile[i+j]!==undefined&&pile[i+j]<MAX)pile[i+j]+=(3-Math.abs(j))*f.r*.45;f.y=-5;f.x=Math.random()*w}
-  g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill()}
+const layer=z=>{const c=el('canvas',`position:fixed;left:0;top:0;pointer-events:none;z-index:${z}`);document.body.appendChild(c);return c},
+back=layer(-1),front=layer(9000),b=back.getContext('2d'),g=front.getContext('2d'),STEP=6,MAX=42,REACH=15,
+PARTS=[34,26,18]; // снеговик: низ, середина, голова
+let w,h,pile=[],flakes=[],last=0,cleared=0,mx=-999,my=-999,ball={x:0,v:0},built=0;
+const radius=()=>ball.v?Math.min(PARTS[built]||34,5+Math.sqrt(ball.v)*.55):0,
+spot=()=>w-52,
+size=()=>{w=document.documentElement.clientWidth;h=innerHeight;for(const c of[back,front]){c.width=w;c.height=h}
+ const n=Math.ceil(w/STEP)+1;pile=Array.from({length:n},(_,i)=>pile[i]||0);
+ flakes=Array.from({length:Math.min(140,w/8|0)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+1,v:Math.random()*35+25,p:Math.random()*7,dx:0,dy:0}))},
+sweep=e=>{mx=e.clientX;my=e.clientY;if(my<h-MAX-60)return;const i=mx/STEP|0;let got=0;
+ for(let j=i-REACH;j<=i+REACH;j++){if(pile[j]===undefined)continue;const lim=Math.max(0,h-my-14+Math.abs(j-i)*1.5);if(pile[j]>lim){got+=pile[j]-lim;pile[j]=lim}}
+ cleared+=got;if(cleared>600)unlock('snow');if(cleared>8000)unlock('snow2');
+ if(built<3){if(!ball.v&&!got)return;ball.x=Math.max(10,Math.min(w-10,mx));ball.v+=got*2;const r=radius();
+  if(r>=26)unlock('ball');
+  // готовый ком докатили до правого края: он встаёт на место
+  if(r>=PARTS[built]&&ball.x>w-100){built++;ball={x:0,v:0};if(built==3)unlock('man')}}},
+disc=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()},
+snowball=(x,y,r)=>{disc(x,y,r,'#e9eef5');g.strokeStyle='#aab6c8';g.lineWidth=1.5;g.beginPath();g.arc(x,y,r-1,0,7);g.stroke()},
+snowman=()=>{const x=spot();let y=h-2;
+ PARTS.forEach((r,i)=>{const cy=y-r;if(i<built)snowball(x,cy,r);else if(i==built){g.setLineDash([4,5]);g.strokeStyle='#ffffff55';g.lineWidth=1.5;g.beginPath();g.arc(x,cy,r,0,7);g.stroke();g.setLineDash([])}y=cy-r+7});
+ if(built==3){const hy=h-2-2*34+7-2*26+7-18;disc(x-6,hy-4,2.4,'#111');disc(x+6,hy-4,2.4,'#111');
+  g.fillStyle='#ff8a1f';g.beginPath();g.moveTo(x,hy+1);g.lineTo(x-18,hy+4);g.lineTo(x,hy+7);g.fill();
+  g.fillStyle='#a3121f';g.fillRect(x-18,hy-18,36,5);g.fillRect(x-12,hy-36,24,19);
+  for(const dy of[-8,4,16])disc(x,h-2-2*34+7-26+dy,2.6,'#111')}},
+frame=now=>{const d=Math.min((now-last)/1000||0,.05);last=now;b.clearRect(0,0,w,h);g.clearRect(0,0,w,h);b.fillStyle='#ffffff99';
+ for(const f of flakes){const ax=f.x-mx,ay=f.y-my,q=Math.hypot(ax,ay);
+  if(q<100&&q>0){const push=(100-q)*9*d;f.dx+=ax/q*push;f.dy+=ay/q*push}
+  f.dx*=.93;f.dy*=.93;f.y+=(f.v+f.dy*6)*d;f.x+=(Math.sin(now/900+f.p)*14+f.dx*6)*d;
+  if(f.x<0)f.x+=w;if(f.x>w)f.x-=w;
+  const i=Math.max(0,Math.min(pile.length-1,f.x/STEP|0));
+  if(f.y>=h-pile[i]){for(let j=-2;j<=2;j++)if(pile[i+j]!==undefined&&pile[i+j]<MAX)pile[i+j]+=(3-Math.abs(j))*f.r*.45;f.y=-5;f.x=Math.random()*w;f.dx=f.dy=0}
+  b.beginPath();b.arc(f.x,f.y,f.r,0,7);b.fill()}
  for(let i=1;i<pile.length-1;i++)pile[i]+=((pile[i-1]+pile[i+1])/2-pile[i])*.08;
  g.fillStyle='#e9eef5';g.beginPath();g.moveTo(0,h);pile.forEach((v,i)=>g.lineTo(i*STEP,h-v));g.lineTo(w,h);g.fill();
+ snowman();const r=radius();if(r)snowball(ball.x,h-r-2,r);
  requestAnimationFrame(frame)};
 document.body.style.paddingBottom=MAX+10+'px';
-size();addEventListener('resize',size);addEventListener('pointermove',sweep,{passive:true});addEventListener('pointerdown',sweep,{passive:true});requestAnimationFrame(frame)
+size();addEventListener('resize',size);
+for(const t of['pointermove','pointerdown'])addEventListener(t,sweep,{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>{mx=my=-999});
+requestAnimationFrame(frame)
 })();
