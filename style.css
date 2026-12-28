@@ -544,13 +544,4 @@ a.lg{text-decoration:none;color:inherit}
 .jq i{font-style:normal;font-size:22px}.jq h3{margin:0;font-size:15px}.jq p{margin:6px 0 0;font-size:13px;color:#9a9aa2}.jq a{color:#e0394a}
 .ja{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}.ja .b{margin:0}
 
-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#0d0d0fd9;backdrop-filter:blur(12px);border-bottom:1px solid #a3121f55;box-shadow:0 8px 28px #0008}
-header::before,header::after{display:none}
-header nav{display:flex;gap:2px;margin:0 auto;padding:5px;background:#17171a;border:1px solid #2a2a2e;border-radius:999px;max-width:100%;overflow-x:auto;scrollbar-width:none}
-header nav a{white-space:nowrap;padding:9px 15px;border-radius:999px;transform:none;clip-path:none;transition:background .25s,color .25s,box-shadow .25s}
-header nav a::before,header nav a::after{display:none}
-header nav a:hover{background:#ffffff0f;color:#fff}
-header nav a.on{background:linear-gradient(135deg,#d1303d,#8a0f1a);color:#fff;box-shadow:0 3px 14px #d1303d66}
-header .b{margin:0;border-radius:999px;clip-path:none}
-@media(max-width:1000px){header nav{order:3!important;width:100%!important;flex:0 0 100%!important;justify-content:flex-start}}
 .ipv{font:700 18px monospace;color:#e9e9ec;word-break:break-all;user-select:all}
