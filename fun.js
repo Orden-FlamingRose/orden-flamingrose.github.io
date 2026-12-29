@@ -48,11 +48,31 @@ logo.parentNode.appendChild(box);
 const place=()=>{const r=document.createRange();r.selectNodeContents(logo);const end=r.getBoundingClientRect().right-logo.getBoundingClientRect().left;
  box.style.left=logo.offsetLeft+end+18+'px';box.style.top=logo.offsetTop+(logo.offsetHeight-box.offsetHeight)/2+'px'};
 new ResizeObserver(place).observe(logo.parentNode);addEventListener('resize',place);document.fonts.ready.then(place);place()})();
-// --- редкие глитчи на экране: короткие полосы раз в 15–35 секунд ---
+// --- редкие красные глитчи: полосы страницы смещаются, как при лаге лого ---
 (()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-const rnd=(a,b)=>a+Math.random()*(b-a),
-glitch=()=>{if(document.hidden||window.gamePaused)return;const box=document.createElement('div');box.className='gx';
- for(let i=0;i<7;i++){const s=document.createElement('i');s.style.cssText=`top:${rnd(0,95)}%;height:${rnd(4,38)}px;--x:${rnd(-30,30)}px;--h:${rnd(-60,60)}deg;--c:${i%2?'#e0394a':'#35e0ff'};animation-delay:${rnd(0,.12)}s`;box.appendChild(s)}
- document.body.appendChild(box);setTimeout(()=>box.remove(),450)},
+const main=document.querySelector('main');if(!main)return;
+const rnd=(a,b)=>a+Math.random()*(b-a),NS='http://www.w3.org/2000/svg',
+make=(tag,a)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);return e},
+svg=make('svg',{width:0,height:0,style:'position:absolute'}),filter=make('filter',{id:'lagf',filterUnits:'userSpaceOnUse',primitiveUnits:'userSpaceOnUse','color-interpolation-filters':'sRGB'});
+svg.appendChild(filter);document.body.appendChild(svg);
+let busy=false;
+const glitch=()=>{if(busy||document.hidden||window.gamePaused)return;busy=true;
+ const r=main.getBoundingClientRect(),top=-r.top,W=main.offsetWidth,H=innerHeight,
+ bands=Array.from({length:6},(_,i)=>({y:(i+rnd(0,.6))*H/6,h:rnd(14,H/9)})),
+ box=document.createElement('div');box.className='gx';document.body.appendChild(box);
+ let n=0;const step=()=>{filter.replaceChildren();box.replaceChildren();
+  if(n==5){main.style.filter='';box.remove();busy=false;return}
+  for(const[k,v]of[['x',0],['y',top],['width',W],['height',H]])filter.setAttribute(k,v);
+  // серый цвет в карте смещения = без сдвига, отклонение красного канала = сдвиг по горизонтали
+  filter.appendChild(make('feFlood',{'flood-color':'rgb(128,128,128)',result:'base'}));
+  const merge=make('feMerge',{result:'map'});merge.appendChild(make('feMergeNode',{in:'base'}));
+  bands.forEach((b,i)=>{if(Math.random()<.25)return;const shift=Math.round(128+(Math.random()<.5?-1:1)*rnd(40,127));
+   filter.appendChild(make('feFlood',{x:0,y:top+b.y,width:W,height:b.h,'flood-color':`rgb(${shift},128,128)`,result:'b'+i}));
+   merge.appendChild(make('feMergeNode',{in:'b'+i}));
+   const line=document.createElement('i');line.style.cssText=`top:${b.y}px;height:${b.h}px;transform:translateX(${(shift-128)/3}px)`;box.appendChild(line)});
+  filter.appendChild(merge);
+  filter.appendChild(make('feDisplacementMap',{in:'SourceGraphic',in2:'map',scale:110,xChannelSelector:'R',yChannelSelector:'G'}));
+  main.style.filter='none';void main.offsetWidth;main.style.filter='url(#lagf)';
+  n++;setTimeout(step,85)};step()},
 next=()=>setTimeout(()=>{glitch();next()},rnd(15000,35000));
-next()})();
+window.ofrGlitch=glitch;next()})();
