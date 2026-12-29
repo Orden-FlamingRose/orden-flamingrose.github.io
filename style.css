@@ -599,3 +599,6 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
 .mc h2{margin:0 0 10px;font-size:22px;color:#fff;text-shadow:2px 2px 0 #3f3f3f}
 .mc button{font:700 15px 'JetBrains Mono',monospace;color:#fff;text-shadow:2px 2px 0 #3f3f3f;padding:11px;cursor:pointer;background:#707070;border:2px solid #000;box-shadow:inset 2px 2px 0 #a8a8a8,inset -2px -3px 0 #565656;border-radius:0}
 .mc button:hover,.mc button:focus-visible{background:#7b86b8;box-shadow:inset 2px 2px 0 #bdc6ff,inset -2px -3px 0 #59618a;color:#ffffa0;outline:none}
+.mini{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}
+.mini a{font-size:13px;color:#c4c4cb;text-decoration:none;padding:6px 14px;border:1px solid #3a1d22;border-radius:999px;background:#17171a;transition:border-color .25s,color .25s}
+.mini a:hover{border-color:#e2aa25;color:#fff}
