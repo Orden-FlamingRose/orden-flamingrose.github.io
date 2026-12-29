@@ -607,3 +607,8 @@ header .hl2 a{font:700 11px 'Exo 2',sans-serif;letter-spacing:1px;text-transform
 header .hl2 a:hover,header .hl2 a.on{color:#fff;border-color:#e0394a;background:#a3121f33}
 .g.chn{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.g.chn .c{padding:14px 12px;text-align:center}.g.chn h3{margin:0;font-size:15px}.g.chn p{font-size:12px;margin:6px 0 10px}.g.chn .b{margin:0;padding:7px 12px;font-size:11px}
 @media(max-width:700px){.g.chn{grid-template-columns:repeat(2,minmax(0,1fr))}header .hl2 a{font-size:9px;letter-spacing:0;padding:4px 6px}}
+/* в компактных карточках каналов ромбики обрезались у левого края */
+.g.chn h3::before{display:none}
+/* «потерянные текстуры» */
+.mt{position:fixed;z-index:14000;pointer-events:none}
+.mt i{position:absolute;background:conic-gradient(#f800f8 25%,#000 0 50%,#f800f8 0 75%,#000 0);background-size:100% 100%;image-rendering:pixelated}

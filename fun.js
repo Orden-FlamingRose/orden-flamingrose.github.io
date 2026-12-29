@@ -74,3 +74,20 @@ const glitch=()=>{if(busy||document.hidden||window.gamePaused)return;busy=true;
   n++;setTimeout(step,85)};step()},
 next=()=>setTimeout(()=>{glitch();next()},rnd(15000,35000));
 window.ofrGlitch=glitch;next()})();
+// --- «не прогрузились текстуры»: пазлы из квадратов по краям экрана, чинятся за 3–6 секунд ---
+(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const rnd=(a,b)=>a+Math.random()*(b-a),int=n=>Math.random()*n|0,
+// фигуры как на пазле: координаты клеток
+SHAPES=[[[0,0],[1,0],[0,1],[1,1],[1,2],[2,2]],[[0,0],[0,1],[0,2],[1,2],[2,2]],[[1,0],[0,1],[1,1],[2,1],[2,2]],[[0,0],[1,0],[2,0],[2,1],[3,1]]],
+piece=left=>{const s=SHAPES[int(SHAPES.length)],S=Math.max(24,Math.min(48,innerWidth/32))|0,
+ w=(Math.max(...s.map(c=>c[0]))+1)*S,h=(Math.max(...s.map(c=>c[1]))+1)*S,box=document.createElement('div');box.className='mt';
+ box.style.left=(left?rnd(10,Math.max(11,innerWidth*.18-w/2)):rnd(innerWidth*.82-w/2,Math.max(innerWidth*.82-w/2+1,innerWidth-w-24)))+'px';
+ box.style.top=(left?rnd(innerHeight*.2,innerHeight*.55):rnd(innerHeight*.5,Math.max(innerHeight*.5+1,innerHeight-h-30)))+'px';
+ const life=rnd(3000,6000);
+ s.forEach(([x,y],i)=>{const t=document.createElement('i');t.style.cssText=`left:${x*S}px;top:${y*S}px;width:${S}px;height:${S}px`;t.hidden=true;box.appendChild(t);
+  setTimeout(()=>t.hidden=false,i*70);                       // клетки пропадают по очереди
+  setTimeout(()=>t.remove(),life-(s.length-1-i)*120)});      // и так же по очереди «догружаются»
+ document.body.appendChild(box);setTimeout(()=>box.remove(),life+100)},
+lose=()=>{if(document.hidden||window.gamePaused||document.querySelector('.mt'))return;piece(true);setTimeout(()=>piece(false),int(600))},
+next=(a,b)=>setTimeout(()=>{lose();next(20000,45000)},rnd(a,b));
+window.ofrLost=lose;next(9000,16000)})();
