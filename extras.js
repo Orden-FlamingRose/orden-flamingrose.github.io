@@ -84,7 +84,7 @@ if(NY&&!calm){
   const gone=setTimeout(()=>b.remove(),16000);
   b.onclick=()=>{clearTimeout(gone);const r=b.getBoundingClientRect();b.remove();boom(r.x+20,r.y+20);const n=load('gifts',0)+1;save('gifts',n);unlock('gift');if(n>=10)unlock('gift10');
    const p=el('div','',`🎁 ${W[Math.random()*W.length|0]} (подарков: ${n})`);p.className='ny-msg';p.style.fontSize='20px';document.body.appendChild(p);setTimeout(()=>p.remove(),4000)}},
- santa=()=>{if(!on||document.hidden)return;const s=el('div','position:fixed;top:120px;left:0;z-index:10000;pointer-events:none;font-size:38px;white-space:nowrap','🦌🦌🛷🎅');document.body.appendChild(s);
+ santa=()=>{if(!on||document.hidden||window.gamePaused)return;const s=el('div','position:fixed;top:120px;left:0;z-index:10000;pointer-events:none;font-size:38px;white-space:nowrap','🦌🦌🛷🎅');document.body.appendChild(s);
   s.animate([{transform:`translate(${innerWidth+20}px,0)`},{transform:`translate(${innerWidth*.5}px,-30px)`},{transform:'translate(-220px,10px)'}],{duration:8000}).onfinish=()=>s.remove();
   setTimeout(()=>gift(innerWidth*(.25+Math.random()*.5),160),3200+Math.random()*1800)};
  setTimeout(santa,6000);setInterval(santa,45000);
