@@ -12,7 +12,7 @@ pause=()=>{if(paused||!document.body||document.activeElement?.type=='file')retur
  const sw=document.querySelector('.ny-sw'),box=document.createElement('div'),title=document.createElement('h2');title.textContent='Меню игры';
  const first=btn('Вернуться в игру',resume);box.append(title,first);
  if(sw){const t=()=>'Украшения: '+(sw.classList.contains('on')?'ВКЛ':'ВЫКЛ'),b=btn(t(),()=>{sw.click();b.textContent=t()});box.append(b)}
- box.append(btn('Discord Ордена',()=>window.open('https://discord.gg/9N3pgHmPF','_blank','noopener')),btn('Выйти в главное меню',()=>{resume();location.href='./'}));
+ box.append(btn('Discord Ордена',()=>window.open('https://discord.gg/x3aNtnejJ5','_blank','noopener')),btn('Выйти в главное меню',()=>{resume();location.href='./'}));
  menu=document.createElement('div');menu.className='mc';menu.append(box);document.body.appendChild(menu);first.focus()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 addEventListener('blur',pause);
