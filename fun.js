@@ -40,3 +40,11 @@ move=e=>{if(e.pointerType=='touch')return;
  drop();const n=e.target.closest?.('.c,.jq li,.gp,.f,.nb');if(!n)return;
  const r=n.getBoundingClientRect();el=n;box={l:r.left+scrollX,r:r.right+scrollX,t:r.top+scrollY,b:r.bottom+scrollY};n.classList.add('lift')};
 addEventListener('pointermove',move,{passive:true});document.documentElement.addEventListener('pointerleave',drop);addEventListener('scroll',drop,{passive:true})})();
+// --- «Кодекс» и «Зал славы» в шапке слева, рядом с названием ---
+(()=>{const logo=document.querySelector('header .lg');if(!logo)return;const box=document.createElement('div');box.className='hl2';
+for(const[u,n]of[['codex.html','Кодекс'],['hall.html','Зал славы']]){const a=document.createElement('a');a.href=u;a.textContent=n;if(location.pathname.endsWith(u))a.className='on';box.appendChild(a)}
+logo.parentNode.appendChild(box);
+// позиция задаётся поверх раскладки, чтобы меню и кнопка входа не сдвигались
+const place=()=>{const r=document.createRange();r.selectNodeContents(logo);const end=r.getBoundingClientRect().right-logo.getBoundingClientRect().left;
+ box.style.left=logo.offsetLeft+end+18+'px';box.style.top=logo.offsetTop+(logo.offsetHeight-box.offsetHeight)/2+'px'};
+new ResizeObserver(place).observe(logo.parentNode);addEventListener('resize',place);document.fonts.ready.then(place);place()})();

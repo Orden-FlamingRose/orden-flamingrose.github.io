@@ -600,10 +600,10 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
 .mc button{font:700 15px 'JetBrains Mono',monospace;color:#fff;text-shadow:2px 2px 0 #3f3f3f;padding:11px;cursor:pointer;background:#707070;border:2px solid #000;box-shadow:inset 2px 2px 0 #a8a8a8,inset -2px -3px 0 #565656;border-radius:0}
 .mc button:hover,.mc button:focus-visible{background:#7b86b8;box-shadow:inset 2px 2px 0 #bdc6ff,inset -2px -3px 0 #59618a;color:#ffffa0;outline:none}
 .mini{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}
-.mini a{font-size:13px;color:#c4c4cb;text-decoration:none;padding:6px 14px;border:1px solid #3a1d22;border-radius:999px;background:#17171a;transition:border-color .25s,color .25s}
-.mini a:hover{border-color:#e2aa25;color:#fff}
-/* Кодекс и Зал славы: главные кнопки */
-.mini{gap:14px;margin-top:20px}
-.mini a{font:800 15px 'Exo 2',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#1a1206;padding:13px 28px;border:2px solid #ffe08a;background:linear-gradient(135deg,#ffe08a,#e2aa25 55%,#b9801a);animation:glow 2.4s ease-in-out infinite;transition:transform .2s,filter .2s}
-.mini a:hover{color:#1a1206;border-color:#fff;filter:brightness(1.12);transform:translateY(-2px)}
-@keyframes glow{0%,100%{box-shadow:0 0 10px #e2aa2555}50%{box-shadow:0 0 26px #e2aa25cc}}
+.mini{gap:8px;margin-top:8px}
+.mini a.b{margin:0}
+header .hl2{position:absolute;display:flex;gap:6px;z-index:2}
+header .hl2 a{font:700 11px 'Exo 2',sans-serif;letter-spacing:1px;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:#c4c4cb;padding:5px 10px;border:1px solid #3a1d22;border-radius:6px;transition:color .25s,border-color .25s}
+header .hl2 a:hover,header .hl2 a.on{color:#fff;border-color:#e0394a;background:#a3121f33}
+.g.chn{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.g.chn .c{padding:14px 12px;text-align:center}.g.chn h3{margin:0;font-size:15px}.g.chn p{font-size:12px;margin:6px 0 10px}.g.chn .b{margin:0;padding:7px 12px;font-size:11px}
+@media(max-width:700px){.g.chn{grid-template-columns:repeat(2,minmax(0,1fr))}header .hl2 a{font-size:9px;letter-spacing:0;padding:4px 6px}}
