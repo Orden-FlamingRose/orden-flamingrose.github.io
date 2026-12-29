@@ -579,3 +579,14 @@ header .ny-sw.tight+.lg{margin-left:46px}
 .cx p{margin:0 0 8px;font-size:14px;line-height:1.55;color:#c4c4cb}.cx p b{color:#e0394a;margin-right:4px}
 .rk{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px}.rk span{font-size:12px;padding:4px 10px;border:1px solid #2a2a2e;border-radius:999px;background:#1d1216}
 .rk span:not(:last-child)::after{content:" ›";color:#e0394a}.rk span:last-child{border-color:#e0394a;font-weight:700}
+.hd{display:flex;align-items:center;gap:16px;max-width:900px;margin:34px 0 18px;font-size:15px;letter-spacing:3px;text-transform:uppercase;color:#e2aa25}
+.hd::before,.hd::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#e2aa25,transparent)}
+.hf{position:relative;display:flex;gap:26px;max-width:900px;margin-bottom:18px;padding:22px;background:linear-gradient(135deg,#2a0f14,#151517 60%);border:1px solid #3a1d22;border-radius:18px;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.hf:hover{border-color:#e2aa25;box-shadow:0 10px 40px #a3121f55}.hf.rev{flex-direction:row-reverse}
+.hf figure{position:relative;flex:none;width:210px;margin:0;align-self:flex-start;border:3px solid #e2aa25;border-radius:14px;box-shadow:0 0 0 4px #0d0d0f,0 0 24px #e2aa2544}
+.hf img{display:block;width:100%;border-radius:10px}.hf figcaption{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);width:40px;height:40px;line-height:40px;text-align:center;font-size:20px;background:#151517;border:2px solid #e2aa25;border-radius:50%}
+.hf>div{flex:1;min-width:0}.hf h3{margin:0 0 10px;font-size:26px;overflow-wrap:anywhere}.hf p{line-height:1.6;color:#d0d0d6;margin:0 0 12px}
+.hn{position:absolute;top:6px;right:20px;font:800 64px serif;color:#e2aa2522;pointer-events:none}.hf.rev .hn{right:auto;left:20px}
+.ht{display:flex;flex-wrap:wrap;gap:6px}.ht span{font-size:12px;padding:3px 10px;border:1px solid #e0394a66;border-radius:999px;background:#a3121f22;color:#ff9aa4}
+.hf summary{cursor:pointer;color:#e2aa25;font-weight:700;padding:6px 0}.hf details p{margin-top:8px;font-style:italic;color:#b9b9c0;border-left:2px solid #e2aa25;padding-left:14px}
+@media(max-width:700px){.hf,.hf.rev{flex-direction:column;align-items:center}.hf figure{align-self:center;width:180px}.hf .hn{left:auto;right:16px}}

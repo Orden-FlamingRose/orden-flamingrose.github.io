@@ -42,7 +42,8 @@ const num=document.getElementById('fkn');
 // факты листаются и сами, поэтому считаем только те, что открыл человек
 if(num&&facts){const seen=new Set();facts.addEventListener('click',()=>setTimeout(()=>{const m=num.textContent.match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;seen.add(+m[1]);if(seen.size>=+m[2])unlock('facts')},600))}
 unlock('first');
-const pg=document.body.dataset.pg;if(pg=='gallery'||pg=='reviews')unlock(pg);if(pg=='codex'){unlock('codex');if(['history','rose','codex','team','join'].every(x=>got[x]))unlock('tabs')}
+const pg=document.body.dataset.pg;if(pg=='gallery'||pg=='reviews')unlock(pg);if(pg=='hall'){unlock('rose');if(['history','rose','codex','team','join'].every(x=>got[x]))unlock('tabs')}
+if(pg=='codex'){unlock('codex');if(['history','rose','codex','team','join'].every(x=>got[x]))unlock('tabs')}
 if(load('ofr',{}).u)unlock('login');
 const now=new Date();if(now.getHours()<5)unlock('night');if(now.getMonth()==1&&now.getDate()==9)unlock('bday');
 const days=load('days',[]),today=now.toDateString();if(!days.includes(today)){days.push(today);save('days',days.slice(-10))}
