@@ -607,6 +607,3 @@ header .hl2 a{font:700 11px 'Exo 2',sans-serif;letter-spacing:1px;text-transform
 header .hl2 a:hover,header .hl2 a.on{color:#fff;border-color:#e0394a;background:#a3121f33}
 .g.chn{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.g.chn .c{padding:14px 12px;text-align:center}.g.chn h3{margin:0;font-size:15px}.g.chn p{font-size:12px;margin:6px 0 10px}.g.chn .b{margin:0;padding:7px 12px;font-size:11px}
 @media(max-width:700px){.g.chn{grid-template-columns:repeat(2,minmax(0,1fr))}header .hl2 a{font-size:9px;letter-spacing:0;padding:4px 6px}}
-.gx{position:fixed;inset:0;z-index:15000;pointer-events:none;overflow:hidden}
-.gx i{position:absolute;left:0;right:0;border-top:2px solid #e0394acc;border-bottom:1px solid #7d0b17;background:repeating-linear-gradient(0deg,#e0394a2e 0 2px,#a3121f14 2px 4px);box-shadow:0 0 14px #d1303d66}
-.gx i::before,.gx i::after{content:"";position:absolute;height:40%;top:20%;width:9%;left:11%;background:#e0394a99}.gx i::after{left:auto;right:17%;width:5%;background:#8a8e9688}
