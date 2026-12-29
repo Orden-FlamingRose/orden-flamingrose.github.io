@@ -7,7 +7,6 @@ const A=[['first','👋','Добро пожаловать','Заглянуть �
 ['k1','🗡️','Первый удар','Нажать на рыцаря'],['k10','⚔️','Задира','Нажать на рыцаря 10 раз'],['k50','🛡️','Оруженосец рыцаря','Нажать на рыцаря 50 раз'],['k200','👑','Гроза рыцарей','Нажать на рыцаря 200 раз'],
 ['facts','📚','Летописец','Открыть все факты'],['snow','🧹','Дворник','Расчистить снег'],['snow2','⛄','Повелитель метели','Убрать очень много снега'],
 ['ball','⚪','Снежный ком','Скатать большой снежок'],['man','☃️','Скульптор','Собрать снеговика'],
-['gift','🎁','Получатель','Поймать подарок Санты'],['gift10','🎅','Мешок подарков','Поймать 10 подарков'],
 ['history','📜','Историк','Открыть «Историю»'],['rose','🏛️','Почётный гость','Открыть «Зал славы»'],['codex','⚖️','Законник','Открыть «Кодекс»'],['team','👥','Свои люди','Открыть «Участников»'],['join','📝','Кандидат','Открыть «Вступить»'],['tabs','🧭','Следопыт','Открыть все эти пять вкладок'],
 ['card','🪪','Знакомство','Открыть карточку участника'],['java','☕','Джавер','Скопировать адрес Java'],['bed','🪨','Бедрочник','Скопировать адрес Bedrock'],['tpl','📋','Писарь','Скопировать шаблон анкеты'],
 ['dc','💬','Гонец','Перейти в Discord'],['yt','🎬','Зритель','Перейти на YouTube'],['gallery','🖼️','Ценитель','Зайти в галерею'],['reviews','⭐','Критик','Зайти в отзывы'],['login','🔑','Опознан','Войти через Discord'],
@@ -67,33 +66,26 @@ if(logo){const sw=el('button');sw.type='button';sw.className='ny-sw';sw.title='�
  new ResizeObserver(place).observe(logo.parentNode);addEventListener('resize',place);document.fonts.ready.then(place);place()}
 const apply=()=>{deco.sw?.classList.toggle('on',on);deco.sw?.setAttribute('aria-checked',on);deco.forEach(e=>e.style.display=on?'':'none')};
 apply();
-// --- новогодний ивент: салют, подарки от Санты, отсчёт ---
+// --- новогодний ивент: салют, Санта, отсчёт ---
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,
 boom=(x,y)=>{const col=['#ff4d5e','#ffd24a','#4ade80','#60a5fa','#c084fc'][Math.random()*5|0];
  for(let i=0;i<36;i++){const p=el('i',`position:fixed;left:${x}px;top:${y}px;width:6px;height:6px;border-radius:50%;background:${col};box-shadow:0 0 8px ${col};z-index:10002;pointer-events:none`),a=i/36*6.283,r=50+Math.random()*80;document.body.appendChild(p);
   p.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+40}px)`,opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.1,.7,.3,1)',fill:'both'}).onfinish=()=>p.remove()}};
 if(NY&&!calm){
- const W=['Год принесёт тебе стак алмазов 💎','Тебя ждёт повышение в звании ⚔️','Крипер обойдёт твой дом стороной 🧨','Твоя стройка станет легендой Ордена 🏰','Найдёшь незеритовый слиток там, где не искал ⛏️','В новом году склад всегда будет полон 📦','Соратники придут на помощь вовремя 🤝','Удача в бою будет на твоей стороне 🛡️'],
- gift=(x,y)=>{const b=el('button',`position:fixed;left:${x}px;top:${y}px;z-index:10001;background:none;border:0;padding:6px;cursor:pointer;font-size:34px;filter:drop-shadow(0 0 10px #ffd24a)`,'🎁');b.type='button';b.title='Поймай подарок';document.body.appendChild(b);
-  const fall=b.animate([{transform:'translate(0,0) rotate(-14deg)'},{transform:`translate(30px,${(innerHeight-y)*.3}px) rotate(14deg)`},{transform:`translate(-30px,${(innerHeight-y)*.65}px) rotate(-14deg)`},{transform:`translate(0,${innerHeight-y-56}px) rotate(0)`}],{duration:9000,fill:'forwards'});
-  const gone=setTimeout(()=>b.remove(),16000);
-  b.onclick=()=>{clearTimeout(gone);const r=b.getBoundingClientRect();b.remove();boom(r.x+20,r.y+20);const n=load('gifts',0)+1;save('gifts',n);unlock('gift');if(n>=10)unlock('gift10');
-   const p=el('div','',`🎁 ${W[Math.random()*W.length|0]} (подарков: ${n})`);p.className='ny-msg';p.style.fontSize='20px';document.body.appendChild(p);setTimeout(()=>p.remove(),4000)}},
- santa=()=>{if(!on||document.hidden||window.gamePaused)return;const s=el('div','position:fixed;top:120px;left:0;z-index:10000;pointer-events:none;font-size:38px;white-space:nowrap','🦌🦌🛷🎅');document.body.appendChild(s);
-  s.animate([{transform:`translate(${innerWidth+20}px,0)`},{transform:`translate(${innerWidth*.5}px,-30px)`},{transform:'translate(-220px,10px)'}],{duration:8000}).onfinish=()=>s.remove();
-  setTimeout(()=>gift(innerWidth*(.25+Math.random()*.5),160),3200+Math.random()*1800)};
+ const santa=()=>{if(!on||document.hidden||window.gamePaused)return;const s=el('div','position:fixed;top:120px;left:0;z-index:10000;pointer-events:none;font-size:38px;white-space:nowrap','🦌🦌🛷🎅');document.body.appendChild(s);
+  s.animate([{transform:`translate(${innerWidth+20}px,0)`},{transform:`translate(${innerWidth*.5}px,-30px)`},{transform:'translate(-220px,10px)'}],{duration:8000}).onfinish=()=>s.remove();};
  setTimeout(santa,6000);setInterval(santa,45000);
- // клик по ёлке: трясётся и иногда роняет подарок
+ // клик по ёлке: трясётся и пускает салют
  addEventListener('click',e=>{const t=document.querySelector('.tree');if(!on||!t||e.target.closest('a,button,summary,input,textarea'))return;const r=t.getBoundingClientRect();
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;
-  t.animate([0,-7,6,-4,3,0].map(a=>({transform:`rotate(${a}deg)`})),{duration:600});boom(e.clientX,e.clientY);if(Math.random()<.35)gift(r.right-20,r.top)});
+  t.animate([0,-7,6,-4,3,0].map(a=>({transform:`rotate(${a}deg)`})),{duration:600});boom(e.clientX,e.clientY)});
 }
 // отсчёт до Нового года на главной
 const age=document.getElementById('age');
 if(NY&&age){const box=el('div','text-align:center;margin:14px 0'),h3=el('h3'),p=el('p');box.className='c';box.append(h3,p);age.before(box);deco.push(box);
  const tick=()=>{const n=new Date();if(n.getMonth()==0){h3.textContent='🎆 С Новым годом! 🎆';p.textContent='Пусть этот год будет великим для Ордена.';return}
   let t=Math.max(0,(new Date(n.getFullYear()+1,0,1)-n)/1000|0);const two=v=>String(v).padStart(2,'0');
-  h3.textContent=`🎄 До Нового года: ${t/86400|0} д ${two(t/3600%24|0)}:${two(t/60%60|0)}:${two(t%60)}`;p.textContent='Лови подарки от Санты и тряси ёлку!';
+  h3.textContent=`🎄 До Нового года: ${t/86400|0} д ${two(t/3600%24|0)}:${two(t/60%60|0)}:${two(t%60)}`;p.textContent='Тряси ёлку и лепи снеговика!';
   if(t==0&&!calm)for(let i=0;i<12;i++)setTimeout(()=>boom(Math.random()*innerWidth,Math.random()*innerHeight*.6),i*350)};
  tick();setInterval(tick,1000);apply()}
 if(!WINTER||matchMedia('(prefers-reduced-motion:reduce)').matches)return;

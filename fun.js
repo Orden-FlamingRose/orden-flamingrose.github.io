@@ -48,3 +48,11 @@ logo.parentNode.appendChild(box);
 const place=()=>{const r=document.createRange();r.selectNodeContents(logo);const end=r.getBoundingClientRect().right-logo.getBoundingClientRect().left;
  box.style.left=logo.offsetLeft+end+18+'px';box.style.top=logo.offsetTop+(logo.offsetHeight-box.offsetHeight)/2+'px'};
 new ResizeObserver(place).observe(logo.parentNode);addEventListener('resize',place);document.fonts.ready.then(place);place()})();
+// --- редкие глитчи на экране: короткие полосы раз в 15–35 секунд ---
+(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const rnd=(a,b)=>a+Math.random()*(b-a),
+glitch=()=>{if(document.hidden||window.gamePaused)return;const box=document.createElement('div');box.className='gx';
+ for(let i=0;i<7;i++){const s=document.createElement('i');s.style.cssText=`top:${rnd(0,95)}%;height:${rnd(4,38)}px;--x:${rnd(-30,30)}px;--h:${rnd(-60,60)}deg;--c:${i%2?'#e0394a':'#35e0ff'};animation-delay:${rnd(0,.12)}s`;box.appendChild(s)}
+ document.body.appendChild(box);setTimeout(()=>box.remove(),450)},
+next=()=>setTimeout(()=>{glitch();next()},rnd(15000,35000));
+next()})();
