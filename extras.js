@@ -46,7 +46,9 @@ addEventListener('scroll',()=>{if(scrollY>300&&innerHeight+scrollY>=document.doc
 // --- новогоднее оформление и зимняя игра ---
 const D=new Date(),NY=D.getMonth()==11||D.getMonth()==0&&D.getDate()<15,WINTER=[11,0,1].includes(D.getMonth()),
 greet=()=>D.getMonth()==11?'С наступающим Новым годом!':'С Новым годом!';
-if(!NY&&!WINTER)return;
+// на телефонах зимний режим выключен: ни украшений, ни снега
+const PHONE=matchMedia('(max-width:700px), (pointer:coarse) and (max-height:500px)').matches;
+if(PHONE||!NY&&!WINTER)return;
 let on=load('holiday',true);const deco=[];
 const celebrate=()=>{const p=el('div','',`🎄 ${greet()} 🎄`);p.className='ny-msg';document.body.appendChild(p);setTimeout(()=>p.remove(),7000);
  for(let i=0;i<80;i++){const c=el('i',`position:fixed;top:-12px;left:${Math.random()*100}vw;width:8px;height:12px;z-index:10002;pointer-events:none;background:${['#e0394a','#ffd24a','#4ade80','#60a5fa','#fff'][i%5]}`);document.body.appendChild(c);

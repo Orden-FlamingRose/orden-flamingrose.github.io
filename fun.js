@@ -74,3 +74,9 @@ const glitch=()=>{if(busy||document.hidden||window.gamePaused)return;busy=true;
   n++;setTimeout(step,85)};step()},
 next=()=>setTimeout(()=>{glitch();next()},rnd(15000,35000));
 window.ofrGlitch=glitch;next()})();
+// --- участники: кнопка «Показать всех» ---
+(()=>{const list=document.getElementById('tm');if(!list)return;
+const b=document.createElement('button');b.type='button';b.className='b o more';list.after(b);
+const draw=()=>{const n=list.querySelectorAll(':scope>.c').length;b.hidden=n<=6;b.textContent=list.classList.contains('all')?'Свернуть':`Показать всех (${n})`};
+b.onclick=()=>{const open=list.classList.toggle('all');draw();if(!open)list.scrollIntoView({block:'start'})};
+new MutationObserver(draw).observe(list,{childList:true});draw()})();

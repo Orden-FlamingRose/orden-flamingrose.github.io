@@ -621,3 +621,7 @@ header .ny-sw.tight+.lg{margin-left:46px!important}
 header nav{order:4;display:flex!important;flex:0 0 100%!important;width:100%!important;margin:0!important;overflow-x:auto;justify-content:flex-start;gap:4px;scrollbar-width:none}
 header nav a{flex:none;white-space:nowrap}
 }
+/* участники: сначала только шесть */
+#tm:not(.all)>.c:nth-child(n+7){display:none}
+.more{display:block;margin:18px auto 0!important}.more[hidden]{display:none}
+@media(min-width:701px){#tm:not(.all){grid-template-columns:repeat(3,minmax(0,1fr))}}
