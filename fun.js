@@ -56,7 +56,11 @@ make=(tag,a)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAt
 svg=make('svg',{width:0,height:0,style:'position:absolute'}),filter=make('filter',{id:'lagf',filterUnits:'userSpaceOnUse',primitiveUnits:'userSpaceOnUse','color-interpolation-filters':'sRGB'});
 svg.appendChild(filter);document.body.appendChild(svg);
 let busy=false;
-const glitch=()=>{if(busy||document.hidden||window.gamePaused||document.body.dataset.pg=='quiz')return;busy=true;
+const extra=['sk','roll','split','blocks'],
+glitch=()=>{if(busy||document.hidden||window.gamePaused||document.body.dataset.pg=='quiz')return;
+ // половина случаев: сдвиг полос, иначе один из других эффектов
+ if(Math.random()<.5){const k='sx-'+extra[Math.random()*extra.length|0];main.classList.add(k);setTimeout(()=>main.classList.remove(k),420);return}
+ busy=true;
  const r=main.getBoundingClientRect(),top=-r.top,W=main.offsetWidth,H=innerHeight,
  bands=Array.from({length:6},(_,i)=>({y:(i+rnd(0,.6))*H/6,h:rnd(14,H/9)}));
  let n=0;const step=()=>{filter.replaceChildren();
@@ -102,8 +106,8 @@ window.ofrNudge=show;next(25000)})();
 if(!main||!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const SEL='h1,h2,h3.hd,p.s,.c,.g>a,.stb,.h>p,.h>a,.jh,.jq li,.ja,.cx details,.hf,.qc,.qr,.mini',seen=new WeakSet();
 const io=new IntersectionObserver(list=>{let n=0;for(const x of list){if(!x.isIntersecting)continue;const e=x.target;io.unobserve(e);
- setTimeout(()=>{e.classList.remove('gw');e.classList.add('gl-in');
-  const done=ev=>{if(ev.target!==e||ev.animationName!='glin')return;e.classList.remove('gl-in');e.removeEventListener('animationend',done)};
+ setTimeout(()=>{e.classList.remove('gw');e.classList.add('gl-in','g'+(1+Math.random()*6|0));
+  const done=ev=>{if(ev.target!==e||!ev.animationName.startsWith('glin'))return;e.classList.remove('gl-in','g1','g2','g3','g4','g5','g6');e.removeEventListener('animationend',done)};
   e.addEventListener('animationend',done)},Math.min(n++,6)*70)}},{threshold:.05});
 const scan=()=>main.querySelectorAll(SEL).forEach(e=>{if(seen.has(e))return;seen.add(e);e.classList.add('gw');io.observe(e)});
 new MutationObserver(scan).observe(main,{childList:true,subtree:true});scan()})();
