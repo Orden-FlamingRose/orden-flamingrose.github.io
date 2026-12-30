@@ -56,7 +56,7 @@ make=(tag,a)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAt
 svg=make('svg',{width:0,height:0,style:'position:absolute'}),filter=make('filter',{id:'lagf',filterUnits:'userSpaceOnUse',primitiveUnits:'userSpaceOnUse','color-interpolation-filters':'sRGB'});
 svg.appendChild(filter);document.body.appendChild(svg);
 let busy=false;
-const glitch=()=>{if(busy||document.hidden||window.gamePaused)return;busy=true;
+const glitch=()=>{if(busy||document.hidden||window.gamePaused||document.body.dataset.pg=='quiz')return;busy=true;
  const r=main.getBoundingClientRect(),top=-r.top,W=main.offsetWidth,H=innerHeight,
  bands=Array.from({length:6},(_,i)=>({y:(i+rnd(0,.6))*H/6,h:rnd(14,H/9)}));
  let n=0;const step=()=>{filter.replaceChildren();
@@ -80,3 +80,20 @@ const b=document.createElement('button');b.type='button';b.className='b o more';
 const draw=()=>{const n=list.querySelectorAll(':scope>.c').length;b.hidden=n<=6;b.textContent=list.classList.contains('all')?'Свернуть':`Показать всех (${n})`};
 b.onclick=()=>{const open=list.classList.toggle('all');draw();if(!open)list.scrollIntoView({block:'start'})};
 new MutationObserver(draw).observe(list,{childList:true});draw()})();
+// --- кодекс и зал славы время от времени напоминают о себе ---
+(()=>{if(/(codex|hall|quiz)\.html$/.test(location.pathname)||!document.querySelector('header'))return;
+const N=[['hall.html','🏛️','Зал славы','Кто был Маршалом 515 дней подряд?'],['codex.html','⚖️','Кодекс','Знаешь, что запрещает пункт 5.1?'],
+['hall.html','🏛️','Зал славы','Чья душа живёт в рыцарской броне?'],['codex.html','⚖️','Кодекс','Помнишь Золотые правила Ордена?'],
+['hall.html','🏛️','Зал славы','Кто реформировал Орден Крестоносцев?'],['codex.html','⚖️','Кодекс','Какие звания есть между Рекрутом и Магистром?']];
+let i=Math.random()*N.length|0,shown=0,off=false;try{off=sessionStorage.nudge=='0'}catch(e){}
+const show=()=>{if(off||document.hidden||window.gamePaused||document.querySelector('.nudge'))return;
+ const[u,icon,name,q]=N[i++%N.length],box=document.createElement('div');box.className='nudge';
+ const a=document.createElement('a');a.href=u;a.innerHTML=`<i>${icon}</i><span><b>${name}</b>${q}</span>`;
+ const x=document.createElement('button');x.type='button';x.textContent='✕';x.title='Больше не напоминать';
+ x.onclick=()=>{off=true;try{sessionStorage.nudge='0'}catch(e){}box.remove()};
+ box.append(a,x);document.body.appendChild(box);
+ document.querySelector(`.hl2 a[href="${u}"]`)?.animate([{boxShadow:'0 0 0 0 #e0394a'},{boxShadow:'0 0 0 9px #e0394a00'}],{duration:900,iterations:4});
+ setTimeout(()=>box.remove(),9000)},
+// не больше пяти раз за визит
+next=ms=>setTimeout(()=>{show();if(++shown<5&&!off)next(60000+Math.random()*40000)},ms);
+window.ofrNudge=show;next(25000)})();
