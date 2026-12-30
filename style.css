@@ -609,6 +609,15 @@ header .hl2 a:hover,header .hl2 a.on{color:#fff;border-color:#e0394a;background:
 @media(max-width:700px){.g.chn{grid-template-columns:repeat(2,minmax(0,1fr))}header .hl2 a{font-size:9px;letter-spacing:0;padding:4px 6px}}
 /* в компактных карточках каналов ромбики обрезались у левого края */
 .g.chn h3::before{display:none}
-/* «потерянные текстуры» */
-.mt{position:fixed;z-index:14000;pointer-events:none}
-.mt i{position:absolute;background:conic-gradient(#f800f8 25%,#000 0 50%,#f800f8 0 75%,#000 0);background-size:100% 100%;image-rendering:pixelated}
+
+/* телефон: три строки шапки (название, ссылки, меню), всё в пределах экрана */
+@media(max-width:700px){
+header{display:flex!important;flex-wrap:wrap!important;align-items:center;justify-content:flex-start!important;gap:8px!important;padding:8px 10px!important;height:auto!important}
+header .lg{flex:1 1 0!important;min-width:0;margin:0 0 0 46px!important;font-size:14px;white-space:nowrap;overflow:hidden}
+header #login{order:2;flex:none;margin:0!important;padding:8px 12px;font-size:11px;max-width:42vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+header .hl2{position:static!important;order:3;flex:0 0 100%;justify-content:center}
+header .ny-sw{left:10px!important;top:14px!important}
+header .ny-sw.tight+.lg{margin-left:46px!important}
+header nav{order:4;display:flex!important;flex:0 0 100%!important;width:100%!important;margin:0!important;overflow-x:auto;justify-content:flex-start;gap:4px;scrollbar-width:none}
+header nav a{flex:none;white-space:nowrap}
+}
