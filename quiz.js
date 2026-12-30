@@ -5,7 +5,7 @@ token=()=>{try{return sessionStorage.tk||''}catch(e){return''}},
 time=ms=>`${ms/60000|0}:${String(ms/1000%60|0).padStart(2,'0')}`,
 call=async(path,body)=>{const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:token(),...body})}),d=await r.json();if(!r.ok)throw d.error||'Ошибка';return d},
 board=()=>fetch(API+'/top').then(r=>r.json()).then(L=>{if(!Array.isArray(L))throw 0;top.replaceChildren(...(L.length?L.map((u,i)=>{const row=el('div',null,'qr'),img=el('img');img.src=u.a||'icon.png';img.alt='';
- row.append(el('b',['🥇','🥈','🥉'][i]||i+1),img,el('span',u.n),el('strong',u.s+'/10'),el('small',time(u.ms)));return row}):[el('p','Пока никто не проходил. Стань первым!','s')]))}).catch(()=>top.replaceChildren(el('p','Таблица не загрузилась.','s')));
+ row.append(el('b',['🥇','🥈','🥉'][i]||i+1),img,el('span',u.n),el('strong',u.s+'/20'),el('small',time(u.ms)));return row}):[el('p','Пока никто не проходил. Стань первым!','s')]))}).catch(()=>top.replaceChildren(el('p','Таблица не загрузилась.','s')));
 if(top)board();
 if(!box)return;
 const button=(text,fn,cls='b')=>{const b=el('button',text,cls);b.type='button';b.onclick=fn;return b},
@@ -17,7 +17,7 @@ ask=(q,n,ans)=>{if(n==q.length)return finish(ans);const list=el('div',null,'qa')
  q[n].a.forEach((t,i)=>list.append(button(t,()=>ask(q,n+1,[...ans,i]),'qo')));
  show(el('small',`Вопрос ${n+1} из ${q.length}`),el('h3',q[n].q),list)},
 finish=async ans=>{show(el('p','Проверяем ответы…'));try{const r=await call('/quizend',{a:ans}),
- rank=r.score==10?'👑 Хранитель Кодекса':r.score>=8?'🛡️ Достойный рыцарь':r.score>=5?'⚔️ Оруженосец':'📖 Пора перечитать Кодекс';
+ p=r.score/r.total,rank=p==1?'👑 Хранитель Кодекса':p>=.8?'🛡️ Достойный рыцарь':p>=.5?'⚔️ Оруженосец':'📖 Пора перечитать Кодекс';
  const nodes=[el('h3',`${r.score} из ${r.total} · ${time(r.ms)}`),el('p',rank)];
  if(r.wrong.length){const d=el('details'),ul=el('ul');ul.append(...r.wrong.map(w=>el('li',w)));d.append(el('summary','Где были ошибки'),ul);nodes.push(d)}
  const link=el('a','Открыть Кодекс','b o');link.href='codex.html';show(...nodes,button('Пройти ещё раз',start),link);board()}
