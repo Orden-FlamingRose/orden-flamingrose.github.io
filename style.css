@@ -634,12 +634,14 @@ header nav a{flex:none;white-space:nowrap}
 .qa{display:grid;gap:8px}.qo{text-align:left;padding:13px 16px;font:inherit;color:#e9e9ec;background:#1d1216;border:1px solid #3a1d22;border-radius:10px;cursor:pointer}.qo:hover,.qo:focus-visible{border-color:#e0394a;background:#a3121f33}
 .qt{max-width:640px;display:grid;gap:6px;margin-bottom:20px}.qr{display:flex;align-items:center;gap:12px;padding:8px 14px;background:#151517;border:1px solid #2a2a2e;border-radius:10px}.qr b{width:28px;text-align:center}.qr img{width:32px;height:32px;border-radius:50%}.qr span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qr strong{color:#e2aa25}.qr small{color:#9a9aa2}
 .gw{opacity:0!important}
-.gl-in{animation:glin .6s cubic-bezier(.22,1,.36,1) both!important;--dx:0px;--dy:24px}
-.gl-in.from-l{--dx:-70px;--dy:0px}.gl-in.from-r{--dx:70px;--dy:0px}
-/* плавный въезд и один лёгкий сбой в конце */
+.gl-in{animation:glin .5s steps(1,end) both!important;--s:-1}
+.gl-in.from-r{--s:1}
+/* въезд со стороны рывками-полосами, только в одну сторону, без качания */
 @keyframes glin{
-0%{opacity:0;translate:var(--dx) var(--dy)}
-55%{opacity:1;translate:0 0;filter:none}
-62%{translate:4px 0;filter:drop-shadow(-3px 0 #e0394a88)}
-70%{translate:-3px 0;filter:drop-shadow(2px 0 #e0394a66)}
-78%,100%{opacity:1;translate:0 0;filter:none}}
+0%{opacity:0;translate:calc(var(--s)*90px) 0;clip-path:inset(0 0 100% 0)}
+10%{opacity:1;translate:calc(var(--s)*70px) 0;clip-path:inset(10% 0 62% 0)}
+26%{translate:calc(var(--s)*44px) 0;clip-path:inset(52% 0 12% 0)}
+42%{translate:calc(var(--s)*26px) 0;clip-path:inset(0 0 40% 0)}
+58%{translate:calc(var(--s)*13px) 0;clip-path:inset(34% 0 0 0)}
+74%{translate:calc(var(--s)*5px) 0;clip-path:inset(0)}
+100%{opacity:1;translate:0 0;clip-path:none}}
