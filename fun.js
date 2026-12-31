@@ -56,10 +56,7 @@ make=(tag,a)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAt
 svg=make('svg',{width:0,height:0,style:'position:absolute'}),filter=make('filter',{id:'lagf',filterUnits:'userSpaceOnUse',primitiveUnits:'userSpaceOnUse','color-interpolation-filters':'sRGB'});
 svg.appendChild(filter);document.body.appendChild(svg);
 let busy=false;
-const extra=['sk','roll','split','blocks'],
-glitch=()=>{if(busy||document.hidden||window.gamePaused||document.body.dataset.pg=='quiz')return;
- // половина случаев: сдвиг полос, иначе один из других эффектов
- if(Math.random()<.5){const k='sx-'+extra[Math.random()*extra.length|0];main.classList.add(k);setTimeout(()=>main.classList.remove(k),420);return}
+const glitch=()=>{if(busy||document.hidden||window.gamePaused||document.body.dataset.pg=='quiz')return;
  busy=true;
  const r=main.getBoundingClientRect(),top=-r.top,W=main.offsetWidth,H=innerHeight,
  bands=Array.from({length:6},(_,i)=>({y:(i+rnd(0,.6))*H/6,h:rnd(14,H/9)}));
@@ -73,10 +70,10 @@ glitch=()=>{if(busy||document.hidden||window.gamePaused||document.body.dataset.p
    filter.appendChild(make('feFlood',{x:0,y:top+b.y,width:W,height:b.h,'flood-color':`rgb(${shift},128,128)`,result:'b'+i}));
    merge.appendChild(make('feMergeNode',{in:'b'+i}));});
   filter.appendChild(merge);
-  filter.appendChild(make('feDisplacementMap',{in:'SourceGraphic',in2:'map',scale:110,xChannelSelector:'R',yChannelSelector:'G'}));
+  filter.appendChild(make('feDisplacementMap',{in:'SourceGraphic',in2:'map',scale:45,xChannelSelector:'R',yChannelSelector:'G'}));
   main.style.filter='none';void main.offsetWidth;main.style.filter='url(#lagf)';
-  n++;setTimeout(step,85)};step()},
-next=()=>setTimeout(()=>{glitch();next()},rnd(15000,35000));
+  n++;setTimeout(step,85)};step()};
+const next=()=>setTimeout(()=>{glitch();next()},rnd(30000,60000));
 window.ofrGlitch=glitch;next()})();
 // --- участники: кнопка «Показать всех» ---
 (()=>{const list=document.getElementById('tm');if(!list)return;
@@ -106,8 +103,10 @@ window.ofrNudge=show;next(25000)})();
 if(!main||!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const SEL='h1,h2,h3.hd,p.s,.c,.g>a,.stb,.h>p,.h>a,.jh,.jq li,.ja,.cx details,.hf,.qc,.qr,.mini',seen=new WeakSet();
 const io=new IntersectionObserver(list=>{let n=0;for(const x of list){if(!x.isIntersecting)continue;const e=x.target;io.unobserve(e);
- setTimeout(()=>{e.classList.remove('gw');e.classList.add('gl-in','g'+(1+Math.random()*6|0));
-  const done=ev=>{if(ev.target!==e||!ev.animationName.startsWith('glin'))return;e.classList.remove('gl-in','g1','g2','g3','g4','g5','g6');e.removeEventListener('animationend',done)};
+ setTimeout(()=>{e.classList.remove('gw');const r=e.getBoundingClientRect(),off=r.left+r.width/2-innerWidth/2;
+  // левые блоки въезжают слева, правые справа, стоящие по центру мягко поднимаются снизу
+  e.classList.add('gl-in',off<-30?'from-l':off>30?'from-r':'from-b');
+  const done=ev=>{if(ev.target!==e||!ev.animationName.startsWith('glin'))return;e.classList.remove('gl-in','from-l','from-r','from-b');e.removeEventListener('animationend',done)};
   e.addEventListener('animationend',done)},Math.min(n++,6)*70)}},{threshold:.05});
 const scan=()=>main.querySelectorAll(SEL).forEach(e=>{if(seen.has(e))return;seen.add(e);e.classList.add('gw');io.observe(e)});
 new MutationObserver(scan).observe(main,{childList:true,subtree:true});scan()})();
