@@ -98,15 +98,3 @@ const show=()=>{if(off||document.hidden||window.gamePaused||document.querySelect
 // не больше пяти раз за визит
 next=ms=>setTimeout(()=>{show();if(++shown<5&&!off)next(60000+Math.random()*40000)},ms);
 window.ofrNudge=show;next(25000)})();
-// --- при прокрутке текст и виджеты «догружаются» с глитчем ---
-(()=>{const main=document.querySelector('main');
-if(!main||!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-const SEL='h1,h2,h3.hd,p.s,.c,.g>a,.stb,.h>p,.h>a,.jh,.jq li,.ja,.cx details,.hf,.qc,.qr,.mini',seen=new WeakSet();
-const io=new IntersectionObserver(list=>{let n=0;for(const x of list){if(!x.isIntersecting)continue;const e=x.target;io.unobserve(e);
- setTimeout(()=>{e.classList.remove('gw');const r=e.getBoundingClientRect(),off=r.left+r.width/2-innerWidth/2;
-  // правые блоки въезжают справа, левые и центральные слева
-  e.classList.add('gl-in',off>30?'from-r':'from-l');
-  const done=ev=>{if(ev.target!==e||!ev.animationName.startsWith('glin'))return;e.classList.remove('gl-in','from-l','from-r');e.removeEventListener('animationend',done)};
-  e.addEventListener('animationend',done)},Math.min(n++,6)*70)}},{threshold:.05});
-const scan=()=>main.querySelectorAll(SEL).forEach(e=>{if(seen.has(e))return;seen.add(e);e.classList.remove('rv','in','up');e.classList.add('gw');io.observe(e)});
-new MutationObserver(scan).observe(main,{childList:true,subtree:true});scan()})();
