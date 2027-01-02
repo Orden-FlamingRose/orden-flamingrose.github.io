@@ -1,16 +1,1 @@
-// Когда сайт свёрнут или выбрано другое окно: затемнение на 60% и остановка всех анимаций
-(()=>{
-// покадровые анимации: кадры копятся и запускаются после паузы
-const raf=window.requestAnimationFrame.bind(window),caf=window.cancelAnimationFrame.bind(window),held=new Map();
-let paused=false,id=1e9,shade,stopped=[];
-window.requestAnimationFrame=f=>{if(!paused)return raf(f);held.set(++id,f);return id};
-window.cancelAnimationFrame=i=>{held.delete(i);caf(i)};
-const pause=()=>{if(paused||!document.body||document.activeElement?.type=='file')return;paused=true;window.gamePaused=true;
- stopped=document.getAnimations?document.getAnimations().filter(a=>a.playState=='running'):[];stopped.forEach(a=>a.pause());
- document.documentElement.classList.add('paused');
- shade=document.createElement('div');shade.className='shade';document.body.appendChild(shade)},
-resume=()=>{if(!paused||document.hidden)return;paused=false;window.gamePaused=false;document.documentElement.classList.remove('paused');shade.remove();
- stopped.forEach(a=>a.play());stopped=[];held.forEach(f=>raf(f));held.clear()};
-document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());
-addEventListener('blur',pause);addEventListener('focus',resume);addEventListener('pointerdown',resume,true);
-})();
+(()=>{const o=window.requestAnimationFrame.bind(window),m=window.cancelAnimationFrame.bind(window),t=new Map;let n=!1,s=1e9,d,a=[];window.requestAnimationFrame=e=>n?(t.set(++s,e),s):o(e),window.cancelAnimationFrame=e=>{t.delete(e),m(e)};const r=()=>{n||!document.body||document.activeElement?.type=="file"||(n=!0,window.gamePaused=!0,a=document.getAnimations?document.getAnimations().filter(e=>e.playState=="running"):[],a.forEach(e=>e.pause()),document.documentElement.classList.add("paused"),d=document.createElement("div"),d.className="shade",document.body.appendChild(d))},i=()=>{!n||document.hidden||(n=!1,window.gamePaused=!1,document.documentElement.classList.remove("paused"),d.remove(),a.forEach(e=>e.play()),a=[],t.forEach(e=>o(e)),t.clear())};document.addEventListener("visibilitychange",()=>document.hidden?r():i()),addEventListener("blur",r),addEventListener("focus",i),addEventListener("pointerdown",i,!0)})();
